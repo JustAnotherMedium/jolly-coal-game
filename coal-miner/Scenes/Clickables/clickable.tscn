@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c1em2l1havp0m"]
+
+[ext_resource type="Script" uid="uid://fcemmhwd6qm4" path="res://Scripts/clickable_node.gd" id="1_nq6an"]
+
+[node name="Clickable" type="Area3D" unique_id=789698563]
+script = ExtResource("1_nq6an")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

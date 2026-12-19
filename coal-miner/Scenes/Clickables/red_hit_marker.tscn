@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bgrihbvjma61c"]
+
+[ext_resource type="Script" uid="uid://b7lhti4te4x0v" path="res://Scripts/red_hit_marker.gd" id="1_c7gd0"]
+[ext_resource type="Texture2D" uid="uid://b3tn3bnxh0i1i" path="res://Assets/Sprites/hit marker.png" id="1_kpoov"]
+[ext_resource type="PackedScene" uid="uid://c1em2l1havp0m" path="res://Scenes/Clickables/clickable.tscn" id="2_drxuu"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tfbqu"]
+height = 0.01
+
+[node name="Red HitMarker" type="Node3D" unique_id=1675006137 node_paths=PackedStringArray("lifetime")]
+script = ExtResource("1_c7gd0")
+lifetime = NodePath("Lifetime")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=193711305]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.06443569, 0)
+texture = ExtResource("1_kpoov")
+
+[node name="Clickable" parent="." unique_id=789698563 node_paths=PackedStringArray("hitMarker") instance=ExtResource("2_drxuu")]
+hitMarker = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Clickable" unique_id=131143951]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_tfbqu")
+
+[node name="Lifetime" type="Timer" parent="." unique_id=747457283]
+one_shot = true
+autostart = true

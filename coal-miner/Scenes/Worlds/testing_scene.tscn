@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dseqkpbgtkkcf"]
+
+[ext_resource type="PackedScene" uid="uid://bgrihbvjma61c" path="res://Scenes/Clickables/red_hit_marker.tscn" id="1_27mht"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g2rm0"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_27mht"]
+sky_material = SubResource("ProceduralSkyMaterial_g2rm0")
+
+[sub_resource type="Environment" id="Environment_pblht"]
+background_mode = 2
+sky = SubResource("Sky_27mht")
+
+[node name="TestingScene" type="Node3D" unique_id=509585702]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1027511854]
+environment = SubResource("Environment_pblht")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1572391076]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1148969702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="Red HitMarker" parent="." unique_id=1675006137 instance=ExtResource("1_27mht")]
